@@ -24,13 +24,14 @@
     if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.loom) return;
     const m = e.data.loom;
     if (m.state === 'eye') { clearTimeout(waiting); waiting = 0; face('Turn camera off'); say('Camera on. Lean left, lean right, lean in.'); eye({ x: m.x, y: m.y, z: m.z }); }
-    else if (m.state === 'loading') { face('Turn camera off'); say('Camera on. Fetching the part that finds your eyes…'); }
+    else if (m.state === 'loading') { face('Turn camera off'); say('Camera on. Fetching the part that finds your eyes (about 18 MB, once)…'); }
     else if (m.state === 'lost') { clearTimeout(waiting); waiting = setTimeout(() => say("Camera on, but it can't see your eyes. Face the screen, with some light on you."), 900); }
     else if (m.state === 'failed') off(m.why === 'NotAllowedError' ? "The camera wasn't allowed. Your pointer still works as your eye." : m.why === 'NotFoundError' ? 'No camera here. Your pointer still works as your eye.' : "The camera couldn't start. Your pointer still works as your eye.");
   });
   for (const k of keys) k.addEventListener('click', () => (frame ? off() : start()));
   const shown = new Set();
   const watch = new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? shown.add(e.target) : shown.delete(e.target); if (frame && !shown.size) off('The camera went off when you scrolled away.'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && frame) off('The camera went off when you left the page.'); });
   for (const k of keys) watch.observe(k.closest('figure'));
   if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) for (const k of keys) k.hidden = true; else off();
 })();
