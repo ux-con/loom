@@ -13,7 +13,8 @@
 
   // In cm: the glass 48 × 27 (16:9) with its middle at 0, x right, y up, z out toward you; you 60 cm away; the room
   // 36 cm deep behind the glass. Targets as in Loom's: rings on rods from the back wall, at different depths.
-  const W = 48, H = 27, SEAT = 60, DEPTH = 36, STEP = 6;
+  let SEAT = 60, camera = false;
+  const W = 48, H = 27, DEPTH = 36, STEP = 6;
   const targets = [
     { x: -13, y: 5, z: -29, r: 3.4 }, { x: 13, y: -5.5, z: -21, r: 2.8 }, { x: -5, y: -7.5, z: -13, r: 2.3 },
     { x: 16, y: 6.5, z: -8, r: 1.9 }, { x: 3, y: 3.5, z: -4, r: 1.5 },
@@ -86,12 +87,19 @@
 
   // The pointer over the glass is your eye in front of it: its edges reach a little past the glass's own.
   glass.addEventListener('pointermove', (e) => {
+    if (camera) return;
     const b = glass.getBoundingClientRect();
     goal.x = ((e.clientX - b.left) / b.width - 0.5) * W * 1.4;
     goal.y = (0.5 - (e.clientY - b.top) / b.height) * H * 1.4;
     move();
   });
-  glass.addEventListener('pointerleave', () => { goal.x = 0; goal.y = 0; move(); });
+  // Your own head, when the camera's on (camera.js), in millimetres.
+  addEventListener('loom-eye', (e) => {
+    camera = !!e.detail; SEAT = camera ? Math.min(120, Math.max(25, e.detail.z / 10)) : 60;
+    goal.x = camera ? e.detail.x / 10 : 0; goal.y = camera ? -e.detail.y / 10 : 0; move();
+  });
+  glass.addEventListener('pointerleave', () => {
+    if (camera) return; goal.x = 0; goal.y = 0; move(); });
 
   function size() {
     dpr = window.devicePixelRatio || 1;

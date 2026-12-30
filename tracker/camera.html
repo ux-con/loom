@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The camera's own sealed page. This policy lets it load its files from this site and nothing else, so a picture has
+     nowhere to go, whatever the code inside might try (the tracker's library carries a logging address: it's blocked). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Loom's camera</title>
+</head>
+<body>
+<video muted playsinline autoplay></video>
+<script type="module" src="camera.js"></script>
+</body>
+</html>

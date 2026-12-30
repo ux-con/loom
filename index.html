@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loom: depth behind the glass, for your Mac</title>
-<meta name="description" content="Loom finds your eyes with your Mac's camera and draws your desktop in true perspective from where you are. Lean, and see around things. By Meaningless Software.">
+<title>Loom: Head-Tracked Depth for the Touchscreen Mac</title>
+<meta name="description" content="Loom finds your eyes with your Mac's camera and draws your desktop in true perspective. Lean, and see around things. Built for the touchscreen Mac.">
 <link rel="canonical" href="https://loom.meaningless.software/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meaningless Software">
+<meta property="og:title" content="Loom: Head-Tracked Depth for the Touchscreen Mac">
+<meta property="og:description" content="Loom finds your eyes with your Mac's camera and draws your desktop in true perspective. Lean, and see around things. Built for the touchscreen Mac.">
+<meta property="og:url" content="https://loom.meaningless.software/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Loom", "description": "Loom finds your eyes with your Mac's camera and draws your desktop in true perspective. Lean, and see around things. Built for the touchscreen Mac.", "url": "https://loom.meaningless.software/", "operatingSystem": "macOS", "applicationCategory": "DesktopEnhancementApplication", "publisher": {"@type": "Organization", "name": "Meaningless Software", "url": "https://meaningless.software/", "parentOrganization": {"@type": "Organization", "name": "Meaningless Industries, LLC", "url": "https://meaningless.industries/"}}}</script>
 <meta name="theme-color" content="#f5f3eb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="peephole.css?v=1">
+<link rel="stylesheet" href="stacks.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body id="top">
@@ -30,20 +37,38 @@
   <!-- Loom's mark: the eye in an inverted pyramid, in its icon's magenta into violet. -->
   <div class="mark" aria-hidden="true"><img src="img/glyph.svg?v=1" alt="" width="512" height="512"></div>
   <h1 id="name" class="name">Loom</h1>
-  <p class="statement">Depth behind the glass.</p>
+  <p class="statement">Depth behind the glass.<br>Built for the touchscreen Mac.</p>
 </section>
 
-<section class="band ink" aria-labelledby="lean">
+<section class="band ink" aria-labelledby="around">
   <div class="split">
-    <h2 id="lean">Lean in.<br>It's deeper.</h2>
-    <p class="lede">Loom finds your eyes with your Mac's camera and draws what's behind the glass from exactly where they are. Lean to one side and you see around things. Lean in and the room goes deeper. Your screen works like a window, not a picture.</p>
+    <h2 id="around">Look behind<br>your windows.</h2>
+    <p class="lede">You've been stacking windows for years without once seeing what's back there. With Loom and <a href="https://inlay.meaningless.software/">Inlay</a>, each one stands at its own depth: lean, and the ones behind come into view. Floating windows stand out in front.</p>
   </div>
-  <figure class="peephole">
-    <div class="peephole-glass" role="img" aria-label="A room behind the glass, with targets at different depths. As the pointer moves, the room is drawn again from there: the far targets slide further than the near ones, and the room opens on the side away from you."><canvas aria-hidden="true"></canvas></div>
-    <figcaption class="peephole-bar">
-      <p>Move the pointer over it, or drag across it: here that stands in for your eye. Loom follows your eye with the camera.</p>
+  <figure class="demo stacks">
+    <div class="stage" data-start="loom" role="group" aria-label="A desktop with a stack of three windows, two tiled windows and a floating timer, at different depths"><div class="landing" hidden aria-hidden="true"></div></div>
+    <figcaption>
+      <p class="stage-say" role="status"></p>
+      <div class="stage-foot">
+        <div class="layouts" role="group" aria-label="Try it">
+          <button type="button" data-camera aria-pressed="false">Use my camera</button>
+          <button type="button" data-with="pick" aria-pressed="false">Pick by leaning</button>
+          <button type="button" data-with="flick" aria-pressed="false">Add Flick</button>
+          <button type="button" data-again>Start over</button>
+        </div>
+        <label class="lean">Lean <input type="range" min="-100" max="100" value="0" aria-label="Lean left or right"></label>
+      </div>
+      <p class="camera-say" role="status"></p>
     </figcaption>
   </figure>
+</section>
+
+<section class="band split" aria-labelledby="fingers">
+  <h2 id="fingers">Hands<br>optional.</h2>
+  <div>
+    <p class="lede">Loom was built for the touchscreen Mac: its controls take a finger. The desktop itself only asks for your head.</p>
+    <p>A touchscreen isn't required: a mouse or trackpad does it all too.</p>
+  </div>
 </section>
 
 <section class="band" aria-labelledby="does">
@@ -62,6 +87,21 @@
   </dl>
 </section>
 
+<section class="band ink" aria-labelledby="lean">
+  <div class="split">
+    <h2 id="lean">Lean in.<br>It's deeper.</h2>
+    <p class="lede">Loom finds your eyes with your Mac's camera and draws what's behind the glass from exactly where they are. Lean to one side and you see around things. Lean in and the room goes deeper. Your screen works like a window, not a picture.</p>
+  </div>
+  <figure class="peephole">
+    <div class="peephole-glass" role="img" aria-label="A room behind the glass, with targets at different depths. As the pointer moves, the room is drawn again from there: the far targets slide further than the near ones, and the room opens on the side away from you."><canvas aria-hidden="true"></canvas></div>
+    <figcaption class="peephole-bar">
+      <p>Move the pointer over it, or drag across it: here that stands in for your eye.</p>
+      <div class="stage-foot"><div class="layouts"><button type="button" data-camera aria-pressed="false">Use my camera</button></div></div>
+      <p class="camera-say"></p>
+    </figcaption>
+  </figure>
+</section>
+
 <section class="band accent split" id="buy" aria-labelledby="get">
   <h2 id="get">Get Loom</h2>
   <div>
@@ -78,7 +118,15 @@
     <li>A camera: your Mac's own, or one you plug in. Loom asks for it during setup. Until then, or without one, the pointer stands in for your eye.</li>
     <li>Camera features that re-aim it by themselves, like Center Stage, stay off: they move the picture, and the depth with it.</li>
   </ul>
-  <p class="note">Loom collects no data about you, and what the camera sees never leaves your Mac. <a href="https://meaningless.software/privacy/loom/">Privacy policy</a></p>
+</section>
+
+<section class="band ink split" aria-labelledby="harvest">
+  <h2 id="harvest">Nobody's<br>harvest.</h2>
+  <div>
+    <p class="lede">A lot of software farms the people who use it. You're not a crop. Loom collects nothing about you.</p>
+    <p>What the camera sees never leaves your Mac.</p>
+    <p><a class="go" href="https://meaningless.software/privacy/loom/">Read the privacy policy</a></p>
+  </div>
 </section>
 <section class="band" id="ideas">
   <div data-ideas-for="loom" data-ideas-name="Loom">
@@ -95,5 +143,7 @@
 <script src="ideas.js" defer></script>
 <script src="no-orphans.js" defer></script>
 <script src="peephole.js?v=1" defer></script>
+<script src="stacks.js" defer></script>
+<script src="camera.js" defer></script>
 </body>
 </html>
